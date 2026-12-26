@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DENSA — Connect the World</title>
+<style>
+:root{--navy:#081326;--panel:#101f38;--blue:#168cff;--gold:#f6bd3b;--muted:#9fb0c8;--line:#243653}
+*{box-sizing:border-box}body{margin:0;background:#07101f;color:#f5f8ff;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer;border:0}
+.top{height:66px;position:sticky;top:0;z-index:3;background:#09162aee;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 1180px)/2))}
+.brand{font-size:25px;font-weight:900;letter-spacing:2px;color:var(--gold)}.brand span{color:#fff}.tag{font-size:10px;letter-spacing:1.8px;color:var(--muted);display:block;margin-top:-5px}
+.pill{background:linear-gradient(120deg,#167fff,#604bdb);color:white;padding:10px 16px;border-radius:999px;font-weight:700}
+.wrap{max-width:1180px;margin:24px auto;padding:0 16px;display:grid;grid-template-columns:220px minmax(0,640px) 260px;gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:16px}
+.nav a{display:flex;gap:12px;padding:12px;color:#dce7f8;text-decoration:none;border-radius:12px}.nav a:first-child,.nav a:hover{background:#1b3152}.ico{width:22px;text-align:center}
+h2{font-size:18px;margin:0 0 14px}.muted{color:var(--muted)}.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#168cff,#9b55e8);font-weight:800;flex:none}
+.row{display:flex;align-items:center;gap:12px}.grow{flex:1}.stories{display:flex;gap:14px;overflow:auto}.story{text-align:center;min-width:64px;font-size:12px}.ring{padding:3px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#168cff);display:inline-block}.ring .avatar{border:2px solid var(--panel)}
+textarea{width:100%;resize:vertical;min-height:76px;background:#09162a;border:1px solid var(--line);border-radius:12px;color:white;padding:12px;outline:none}
+.actions{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.soft{background:#1b3152;color:#dce7f8;padding:9px 13px;border-radius:10px}.posthead{display:flex;align-items:center;gap:10px}.posttext{margin:14px 0}.postimg{height:230px;border-radius:14px;background:radial-gradient(circle at 70% 30%,#2179c9,#132b4b 45%,#091426);display:grid;place-items:center;font-size:54px}.postfoot{display:flex;gap:18px;margin-top:12px;color:var(--muted)}.postfoot button{background:none;color:inherit;padding:4px}
+.sideitem{padding:10px 0;border-bottom:1px solid var(--line)}.sideitem:last-child{border:0}.online{width:8px;height:8px;background:#36d68a;border-radius:50%}
+#login{max-width:420px;margin:8vh auto;padding:26px}.loginbrand{text-align:center;margin-bottom:22px}.field{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#09162a;color:white;margin:7px 0 12px}.full{width:100%;margin-top:8px}.hidden{display:none!important}
+.bottom{display:none}
+@media(max-width:900px){.wrap{grid-template-columns: minmax(0,1fr) 250px}.left{display:none}}
+@media(max-width:650px){.wrap{display:block;margin:14px auto;padding:0 10px}.right{display:none}.top{padding:0 14px}.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:4;justify-content:space-around;background:#09162a;border-top:1px solid var(--line);padding:10px}.bottom button{background:none;color:#dce7f8;font-size:20px}.feed{padding-bottom:65px}.postimg{height:190px}}
+</style>
+</head>
+<body>
+<div id="login" class="card">
+  <div class="loginbrand"><div class="brand">DENSA</div><span class="tag">CONNECT THE WORLD</span></div>
+  <h2>Welcome to DENSA</h2><p class="muted">A place to connect, share and chat.</p>
+  <label class="muted">Your name</label><input id="name" class="field" placeholder="Enter your name">
+  <label class="muted">Email address</label><input id="email" class="field" type="email" placeholder="you@example.com">
+  <button class="pill full" onclick="enterApp()">Enter demo</button>
+  <p class="muted" style="font-size:12px">This is a visual demo. Sign-in is not connected to a secure account system yet.</p>
+</div>
+<div id="app" class="hidden">
+<header class="top"><div><div class="brand">DENSA<span>.</span></div><span class="tag">CONNECT THE WORLD</span></div><button class="pill" onclick="alert('Real notifications will be connected in a later build.')">＋ Create</button></header>
+<div class="wrap">
+<aside class="left">
+ <div class="card row"><div class="avatar" id="sideAvatar">D</div><div><b id="sideName">DENSA Member</b><div class="muted">Your profile</div></div></div>
+ <nav class="card nav"><a href="#home"><span class="ico">⌂</span> Home feed</a><a href="#messages"><span class="ico">✉</span> Messages</a><a href="#videos"><span class="ico">▶</span> Videos & reels</a><a href="#groups"><span class="ico">♧</span> Communities</a><a href="#profile"><span class="ico">◎</span> Profile</a></nav>
+</aside>
+<main class="feed">
+ <section class="card"><h2>People you may know</h2><div class="stories">
+ <div class="story"><span class="ring"><span class="avatar">A</span></span><div>Amina</div></div>
+ <div class="story"><span class="ring"><span class="avatar">J</span></span><div>James</div></div>
+ <div class="story"><span class="ring"><span class="avatar">M</span></span><div>Maya</div></div>
+ <div class="story"><span class="ring"><span class="avatar">K</span></span><div>Kevin</div></div>
+ <div class="story"><span class="ring"><span class="avatar">S</span></span><div>Sara</div></div>
+ </div></section>
+ <section class="card"><div class="row"><div class="avatar" id="composerAvatar">D</div><b id="composerName">What's happening?</b></div><textarea id="postText" placeholder="Share something with the world..."></textarea><div class="actions"><span class="muted">◎ Photo & video (coming soon)</span><button class="pill" onclick="publishPost()">Publish post</button></div></section>
+ <div id="posts">
+ <article class="card"><div class="posthead"><div class="avatar">A</div><div class="grow"><b>Amina K.</b><div class="muted">2 hours ago · Public</div></div><span>•••</span></div><div class="posttext">Hello DENSA! Excited to connect with people from around the world. 🌍</div><div class="postimg">🌍</div><div class="postfoot"><button onclick="like(this)">♡ <span>24</span> Likes</button><button onclick="alert('Comments will be connected in the next build.')">▢ Comment</button><button onclick="alert('Sharing will be connected in the next build.')">↗ Share</button></div></article>
+ <article class="card"><div class="posthead"><div class="avatar">J</div><div class="grow"><b>James O.</b><div class="muted">Yesterday · Public</div></div><span>•••</span></div><div class="posttext">New beginnings. One world, one network. ✨</div><div class="postfoot"><button onclick="like(this)">♡ <span>13</span> Likes</button><button onclick="alert('Comments will be connected in the next build.')">▢ Comment</button><button onclick="alert('Sharing will be connected in the next build.')">↗ Share</button></div></article>
+ </div>
+</main>
+<aside class="right">
+ <section class="card"><h2>Messages</h2><div class="sideitem row"><div class="avatar">M</div><div class="grow"><b>Maya</b><div class="muted">Hey, welcome!</div></div><span class="online"></span></div><div class="sideitem row"><div class="avatar">K</div><div class="grow"><b>Kevin</b><div class="muted">See you soon</div></div><span class="online"></span></div><button class="soft full" onclick="alert('Real-time chat will be built after accounts and database.')">Open messages</button></section>
+ <section class="card"><h2>DENSA is for everyone</h2><p class="muted">Meet people, share moments and build communities across borders.</p><div class="muted">#ConnectTheWorld</div></section>
+</aside>
+</div>
+<nav class="bottom"><button>⌂</button><button>⌕</button><button>＋</button><button>✉</button><button>◎</button></nav>
+</div>
+<script>
+function enterApp(){const n=document.getElementById('name').value.trim();if(!n){alert('Please enter your name to preview DENSA.');return}document.getElementById('login').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('sideName').textContent=n;document.getElementById('composerName').textContent=n;document.getElementById('sideAvatar').textContent=n[0].toUpperCase();document.getElementById('composerAvatar').textContent=n[0].toUpperCase()}
+function publishPost(){const t=document.getElementById('postText');if(!t.value.trim()){alert('Write something first.');return}const n=document.getElementById('name').value.trim()||'DENSA Member';const a=document.createElement('article');a.className='card';a.innerHTML='<div class="posthead"><div class="avatar"></div><div class="grow"><b></b><div class="muted">Just now · Public</div></div></div><div class="posttext"></div><div class="postfoot"><button onclick="like(this)">♡ <span>0</span> Likes</button><button onclick="alert(\\'Comments will be connected in the next build.\\')">▢ Comment</button><button onclick="alert(\\'Sharing will be connected in the next build.\\')">↗ Share</button></div>';a.querySelector('.avatar').textContent=n[0].toUpperCase();a.querySelector('b').textContent=n;a.querySelector('.posttext').textContent=t.value;document.getElementById('posts').prepend(a);t.value=''}
+function like(b){const s=b.querySelector('span');const liked=b.dataset.liked==='1';b.dataset.liked=liked?'0':'1';s.textContent=Number(s.textContent)+(liked?-1:1);b.firstChild.textContent=liked?'♡ ':'♥ '}
+</script>
+</body></html>
