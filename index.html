@@ -469,4 +469,14 @@ function enterApp(){const n=document.getElementById('name').value.trim();if(!n){
 function publishPost(){const t=document.getElementById('postText');if(!t.value.trim()){alert('Write something first.');return}const n=document.getElementById('name').value.trim()||'DENSA Member';const a=document.createElement('article');a.className='card';a.innerHTML='<div class="posthead"><div class="avatar"></div><div class="grow"><b></b><div class="muted">Just now · Public</div></div></div><div class="posttext"></div><div class="postfoot"><button onclick="like(this)">♡ <span>0</span> Likes</button><button onclick="alert(\\'Comments will be connected in the next build.\\')">▢ Comment</button><button onclick="alert(\\'Sharing will be connected in the next build.\\')">↗ Share</button></div>';a.querySelector('.avatar').textContent=n[0].toUpperCase();a.querySelector('b').textContent=n;a.querySelector('.posttext').textContent=t.value;document.getElementById('posts').prepend(a);t.value=''}
 function like(b){const s=b.querySelector('span');const liked=b.dataset.liked==='1';b.dataset.liked=liked?'0':'1';s.textContent=Number(s.textContent)+(liked?-1:1);b.firstChild.textContent=liked?'♡ ':'♥ '}
 </script>
-</body></html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "YOUR_PROJECT_URL";
+const SUPABASE_KEY = "YOUR_PUBLISHABLE_KEY";
+
+const densaSupabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+</script>https://ssttpuyrivwhrnxlzlsz.supabase.co/rest/v1/sb_publishable_5jpsMLqmTSCVoeV95UYidA_o2mwBDTH ></html>
