@@ -263,17 +263,47 @@ button:hover {
 
 // ENTER DENSA
 
-function enterApp() {
 
+async function enterApp() {
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
   const phone = document.getElementById("phone").value.trim();
-  const method = document.getElementById("verificationMethod").value;
 
-  if (!name) {
-    alert("Please enter your name.");
+  if (!name || !email || !password) {
+    alert("Please enter your name, email and password.");
     return;
   }
+
+  const { data, error } = await densaSupabase.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    alert("Login failed: " + error.message);
+    return;
+  }
+
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+
+  const initial = name.charAt(0).toUpperCase();
+
+  document.getElementById("sideName").textContent = name;
+  document.getElementById("profileName").textContent = name;
+
+  document.getElementById("sideAvatar").textContent = initial;
+  document.getElementById("profileAvatar").textContent = initial;
+  document.getElementById("headerAvatar").textContent = initial;
+
+  document.getElementById("headerAvatar").classList.remove("hidden");
+
+  document.getElementById("profileEmail").textContent = "Email: " + email;
+  document.getElementById("profilePhone").textContent =
+    "Phone: " + (phone || "Not provided");
+}
+
 
   if (method === "email" && !email) {
     alert("Please enter your email address.");
