@@ -305,36 +305,7 @@ async function enterApp() {
 }
 
 
-  if (method === "email" && !email) {
-    alert("Please enter your email address.");
-    return;
-  }
 
-  if (method === "phone" && !phone) {
-    alert("Please enter your phone number.");
-    return;
-  }
-
-  document.getElementById("login").classList.add("hidden");
-  document.getElementById("app").classList.remove("hidden");
-
-  const initial = name.charAt(0).toUpperCase();
-
-  document.getElementById("sideName").textContent = name;
-  document.getElementById("profileName").textContent = name;
-
-  document.getElementById("sideAvatar").textContent = initial;
-  document.getElementById("profileAvatar").textContent = initial;
-  document.getElementById("headerAvatar").textContent = initial;
-
-  document.getElementById("headerAvatar").classList.remove("hidden");
-
-  document.getElementById("profileEmail").textContent =
-    "Email: " + (email || "Not provided");
-
-  document.getElementById("profilePhone").textContent =
-    "Phone: " + (phone || "Not provided");
-}
 
 // NAVIGATION
 
